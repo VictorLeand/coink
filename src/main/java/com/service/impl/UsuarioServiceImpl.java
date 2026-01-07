@@ -1,6 +1,7 @@
 package com.service.impl;
 
 import com.dto.UsuarioDto;
+import com.mapper.Mapper;
 import com.repository.IUsuarioRepository;
 import com.service.IUsuarioService;
 import lombok.AllArgsConstructor;
@@ -14,17 +15,17 @@ import tools.jackson.databind.ObjectMapper;
 public class UsuarioServiceImpl implements IUsuarioService {
 
     private final IUsuarioRepository usuarioRepository;
-    private final ObjectMapper objectMapper;
+    private final Mapper mapper;
 
     @Override
     public UsuarioDto registrar(UsuarioDto usuarioDto) {
         log.debug("Preparando registro de usuario");
 
-        String mapper = objectMapper.writeValueAsString(usuarioDto);
+        String json = mapper.toJson(usuarioDto);
 
         log.debug("Json generado para SP");
 
-        Integer id = usuarioRepository.registrar(mapper);
+        Integer id = usuarioRepository.registrar(json);
 
         log.info("Usuario insertado correctamente con id= {}", id);
 

@@ -28,6 +28,18 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(body, HttpStatus.BAD_REQUEST);
     }
 
+    @ExceptionHandler(JsonConversionException.class)
+    public ResponseEntity<ExceptionResponse> jsonConversion(JsonConversionException ex, WebRequest request) {
+
+        ExceptionResponse body = new ExceptionResponse(
+                LocalDateTime.now(),
+                ex.getMessage(),
+                request.getDescription(false)
+        );
+
+        return new ResponseEntity<>(body, HttpStatus.BAD_REQUEST);
+    }
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ExceptionResponse> exception(Exception ex, WebRequest request) {
         ExceptionResponse exceptionResponse = new ExceptionResponse(

@@ -1,14 +1,22 @@
 package com.mapper;
 
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
+import com.dto.UsuarioDto;
+import com.exception.JsonConversionException;
+import lombok.AllArgsConstructor;
+import org.springframework.stereotype.Component;
 import tools.jackson.databind.ObjectMapper;
 
-@Configuration
+@Component
+@AllArgsConstructor
 public class Mapper {
 
-    @Bean
-    public ObjectMapper objectMapper() {
-        return new ObjectMapper();
+    private final ObjectMapper objectMapper;
+
+    public String toJson(UsuarioDto dto) {
+        try {
+            return objectMapper.writeValueAsString(dto);
+        } catch (JsonConversionException e) {
+            throw new JsonConversionException("Error convirtiendo el usuario a JSON", e);
+        }
     }
 }
